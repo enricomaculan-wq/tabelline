@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Giochi per Imparare</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="magic-bg" aria-hidden="true">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+    <span class="star s1">✦</span>
+    <span class="star s2">✧</span>
+    <span class="star s3">★</span>
+    <span class="star s4">✦</span>
+    <span class="star s5">✧</span>
+    <span class="star s6">★</span>
+    <span class="float-emoji e1">🦄</span>
+    <span class="float-emoji e2">🐴</span>
+    <span class="float-emoji e3">✨</span>
+    <span class="float-emoji e4">🌈</span>
+  </div>
+
+  <div id="fx-layer" class="fx-layer" aria-hidden="true"></div>
+
+  <div class="app">
+    <!-- Header piattaforma -->
+    <header class="header header-hub" id="header-hub">
+      <h1><span class="title-rainbow">Giochi per Imparare</span></h1>
+      <p class="tagline">Otto giochi per imparare divertendoti</p>
+    </header>
+
+    <!-- Header tabelline (invariato) -->
+    <header class="header header-tabelline" id="header-tabelline" hidden>
+      <div class="unicorn-badge" id="mascot" aria-hidden="true">
+        <svg class="unicorn-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="hornGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#ffd700"/>
+              <stop offset="50%" style="stop-color:#ff9ecd"/>
+              <stop offset="100%" style="stop-color:#b794f6"/>
+            </linearGradient>
+            <linearGradient id="maneGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" style="stop-color:#f687b3"/>
+              <stop offset="50%" style="stop-color:#b794f6"/>
+              <stop offset="100%" style="stop-color:#63b3ed"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="60" cy="78" rx="38" ry="28" fill="#fff5f8" stroke="#e9d8fd" stroke-width="2"/>
+          <path d="M35 55 Q25 35 45 30 Q55 20 62 38" fill="url(#maneGrad)" opacity="0.9"/>
+          <circle cx="78" cy="52" r="22" fill="#fff5f8" stroke="#e9d8fd" stroke-width="2"/>
+          <path d="M78 32 L88 8 L92 32 Z" fill="url(#hornGrad)"/>
+          <circle cx="72" cy="50" r="3" fill="#4a5568"/>
+          <circle cx="86" cy="50" r="3" fill="#4a5568"/>
+          <ellipse cx="79" cy="58" rx="4" ry="3" fill="#feb2b2"/>
+          <path d="M22 78 Q8 70 18 58 Q28 48 32 68" fill="#fff5f8" stroke="#e9d8fd" stroke-width="2"/>
+        </svg>
+      </div>
+      <h1><span class="title-rainbow">Gioco delle Tabelline</span></h1>
+      <p class="tagline">🦄 Unicorni, cavalli e magia delle moltiplicazioni ✨</p>
+    </header>
+
+    <!-- Header inglese -->
+    <header class="header header-english" id="header-english" hidden>
+      <h1><span class="title-rainbow title-english">🌍 Gioco di Inglese</span></h1>
+      <p class="tagline">Parole semplici in inglese e italiano</p>
+    </header>
+
+    <!-- Header calcoli -->
+    <header class="header header-math" id="header-math" hidden>
+      <h1><span class="title-rainbow title-math">➕ Addizioni e Sottrazioni</span></h1>
+      <p class="tagline">Scegli il livello e inizia ad allenarti</p>
+    </header>
+
+    <!-- Header orologio -->
+    <header class="header header-clock" id="header-clock" hidden>
+      <h1><span class="title-rainbow title-clock">🕒 Che ora è?</span></h1>
+      <p class="tagline">Guarda l&apos;orologio e scegli l&apos;ora giusta</p>
+    </header>
+
+    <!-- Header confronti -->
+    <header class="header header-compare" id="header-compare" hidden>
+      <h1><span class="title-rainbow title-compare">🔢 Maggiore, Minore, Uguale</span></h1>
+      <p class="tagline">Guarda i due numeri e scegli il simbolo corretto</p>
+    </header>
+
+    <!-- Header sequenze -->
+    <header class="header header-sequence" id="header-sequence" hidden>
+      <h1><span class="title-rainbow title-sequence">🧩 Sequenze Numeriche</span></h1>
+      <p class="tagline">Trova il numero mancante nella sequenza</p>
+    </header>
+
+    <!-- Header memory -->
+    <header class="header header-memory" id="header-memory" hidden>
+      <h1><span class="title-rainbow title-memory">🧠 Memory Educativo</span></h1>
+      <p class="tagline">Trova le coppie giuste</p>
+    </header>
+
+    <!-- Header problemi -->
+    <header class="header header-wordproblems" id="header-wordproblems" hidden>
+      <h1><span class="title-rainbow title-wordproblems">📖 Problemi Facili</span></h1>
+      <p class="tagline">Leggi con calma, ragiona e scegli la risposta</p>
+    </header>
+
+    <!-- Hub: scelta gioco -->
+    <section id="screen-hub" class="screen active">
+      <div class="game-cards game-cards-grid">
+        <article class="game-card card">
+          <span class="game-card-icon">📚</span>
+          <h2>Gioco delle Tabelline</h2>
+          <p>Allenati con moltiplicazioni e risposte multiple.</p>
+          <button type="button" class="btn btn-magic" id="btn-open-tabelline">Gioca con le tabelline</button>
+        </article>
+        <article class="game-card card game-card-english">
+          <span class="game-card-icon">🌍</span>
+          <h2>Gioco di Inglese</h2>
+          <p>Impara parole semplici in inglese e italiano.</p>
+          <button type="button" class="btn btn-english" id="btn-open-english">Gioca con l&apos;inglese</button>
+        </article>
+        <article class="game-card card game-card-math">
+          <span class="game-card-icon">➕</span>
+          <h2>Gioco di Addizioni e Sottrazioni</h2>
+          <p>Allenati con i calcoli facili e diventa velocissima.</p>
+          <button type="button" class="btn btn-math" id="btn-open-math">Gioca con i calcoli</button>
+        </article>
+        <article class="game-card card game-card-clock">
+          <span class="game-card-icon">🕒</span>
+          <h2>Che ora è?</h2>
+          <p>Impara a leggere l&apos;orologio in modo semplice.</p>
+          <button type="button" class="btn btn-clock" id="btn-open-clock">Gioca con l&apos;orologio</button>
+        </article>
+        <article class="game-card card game-card-compare">
+          <span class="game-card-icon">🔢</span>
+          <h2>Maggiore, Minore, Uguale</h2>
+          <p>Confronta i numeri e scegli il simbolo giusto.</p>
+          <button type="button" class="btn btn-compare" id="btn-open-compare">Gioca con i confronti</button>
+        </article>
+        <article class="game-card card game-card-sequence">
+          <span class="game-card-icon">🧩</span>
+          <h2>Sequenze Numeriche</h2>
+          <p>Scopri il numero mancante e allena la logica.</p>
+          <button type="button" class="btn btn-sequence" id="btn-open-sequence">Gioca con le sequenze</button>
+        </article>
+        <article class="game-card card game-card-memory">
+          <span class="game-card-icon">🧠</span>
+          <h2>Memory Educativo</h2>
+          <p>Trova le coppie giuste e allena memoria, inglese e matematica.</p>
+          <button type="button" class="btn btn-memory" id="btn-open-memory">Gioca a Memory</button>
+        </article>
+        <article class="game-card card game-card-wordproblems">
+          <span class="game-card-icon">📖</span>
+          <h2>Problemi Facili</h2>
+          <p>Leggi il problema, ragiona e scegli la risposta giusta.</p>
+          <button type="button" class="btn btn-wordproblems" id="btn-open-wordproblems">Gioca con i problemi</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- Tabelline: setup (logica invariata) -->
+    <section id="screen-tabelline-home" class="screen">
+      <p class="subtitle">Scegli la tua avventura!</p>
+
+      <fieldset class="card table-choice">
+        <legend>🐴 Quale tabellina?</legend>
+        <div class="table-grid" id="table-grid"></div>
+        <label class="mixed-option">
+          <input type="radio" name="table-mode" value="mixed" checked>
+          <span>🌈 Modalità mista — tutte le tabelline!</span>
+        </label>
+      </fieldset>
+
+      <label class="card timer-toggle">
+        <input type="checkbox" id="timer-enabled">
+        <span>⏱️ Sfida lampo — 60 secondi!</span>
+      </label>
+
+      <label class="card sound-toggle">
+        <input type="checkbox" id="sound-enabled" checked>
+        <span id="sound-label">🔊 Suoni magici attivi</span>
+      </label>
+
+      <button type="button" class="btn btn-magic btn-large" id="btn-start">
+        <span class="btn-shine"></span>
+        🦄 Parti all&apos;avventura!
+      </button>
+
+      <p class="best-score trophy-line" id="best-score-home" hidden></p>
+      <button type="button" class="btn btn-ghost btn-back-hub" id="btn-tabelline-to-hub">🏠 Torna ai giochi</button>
+    </section>
+
+    <!-- Tabelline: gioco -->
+    <section id="screen-game" class="screen">
+      <div class="stats-bar">
+        <div class="stat stat-correct-box">
+          <span class="stat-icon">⭐</span>
+          <span class="stat-label">Corrette</span>
+          <span class="stat-value correct" id="stat-correct">0</span>
+        </div>
+        <div class="stat stat-wrong-box">
+          <span class="stat-icon">💫</span>
+          <span class="stat-label">Ops</span>
+          <span class="stat-value wrong" id="stat-wrong">0</span>
+        </div>
+        <div class="stat stat-streak-box" id="streak-box">
+          <span class="stat-icon" id="streak-icon">🐴</span>
+          <span class="stat-label">Serie</span>
+          <span class="stat-value streak" id="stat-streak">0</span>
+        </div>
+        <div class="stat timer-stat" id="timer-wrap" hidden>
+          <span class="stat-icon">⏳</span>
+          <span class="stat-label">Tempo</span>
+          <span class="stat-value" id="stat-timer">60</span>
+        </div>
+      </div>
+
+      <div class="question-card card" id="question-card">
+        <div class="card-sparkle" aria-hidden="true">✨</div>
+        <p class="question" id="question-text">7 × 8 = ?</p>
+        <p class="feedback" id="feedback" aria-live="polite"></p>
+      </div>
+
+      <div class="answers" id="answers"></div>
+
+      <div class="game-actions">
+        <button type="button" class="btn btn-magic-soft" id="btn-next" disabled>✨ Prossima domanda</button>
+        <button type="button" class="btn btn-secondary" id="btn-restart">🔄 Ricomincia</button>
+        <button type="button" class="btn btn-ghost" id="btn-home">🏠 Torna alla scelta</button>
+      </div>
+    </section>
+
+    <!-- Tabelline: riepilogo -->
+    <section id="screen-summary" class="screen">
+      <div class="summary-hero" aria-hidden="true">
+        <span class="summary-crown">👑</span>
+        <span class="summary-unicorn">🦄</span>
+        <span class="summary-horse">🐴</span>
+      </div>
+      <h2 class="summary-title">Fine dell&apos;avventura!</h2>
+      <div class="summary-card card card-gold">
+        <p><span class="sum-emoji">⭐</span> <strong>Corrette:</strong> <span id="sum-correct">0</span></p>
+        <p><span class="sum-emoji">💫</span> <strong>Da ripassare:</strong> <span id="sum-wrong">0</span></p>
+        <p class="percent-line">
+          <span class="sum-emoji">🌈</span>
+          <strong>Magia al:</strong>
+          <span class="percent-badge" id="sum-percent">0</span>%
+        </p>
+        <p class="motivation" id="sum-motivation"></p>
+        <p class="best-score trophy-line" id="best-score-summary" hidden></p>
+      </div>
+      <div class="summary-actions">
+        <button type="button" class="btn btn-magic" id="btn-play-again">🦄 Gioca ancora!</button>
+        <button type="button" class="btn btn-ghost" id="btn-summary-home">🏠 Torna alla scelta</button>
+      </div>
+    </section>
+
+    <!-- Inglese: setup -->
+    <section id="screen-english-setup" class="screen">
+      <p class="subtitle">Come vuoi giocare?</p>
+
+      <fieldset class="card english-mode-choice">
+        <legend>🌍 Modalità</legend>
+        <label class="mode-option">
+          <input type="radio" name="english-mode" value="en-it" checked>
+          <span><strong>Inglese → Italiano</strong><br><small>Vedi una parola in inglese, scegli l&apos;italiano</small></span>
+        </label>
+        <label class="mode-option">
+          <input type="radio" name="english-mode" value="it-en">
+          <span><strong>Italiano → Inglese</strong><br><small>Vedi una parola in italiano, scegli l&apos;inglese</small></span>
+        </label>
+        <label class="mode-option">
+          <input type="radio" name="english-mode" value="mixed">
+          <span><strong>Modalità mista</strong><br><small>Alterna le due direzioni</small></span>
+        </label>
+      </fieldset>
+
+      <label class="card sound-toggle sound-toggle-en">
+        <input type="checkbox" id="sound-enabled-en" checked>
+        <span id="sound-label-en">🔊 Suoni attivi</span>
+      </label>
+
+      <button type="button" class="btn btn-english btn-large" id="btn-english-start">Inizia!</button>
+
+      <p class="best-score trophy-line trophy-line-en" id="en-best-score-setup" hidden></p>
+      <button type="button" class="btn btn-ghost btn-back-hub" id="btn-english-to-hub">🏠 Torna ai giochi</button>
+    </section>
+
+    <!-- Inglese: gioco -->
+    <section id="screen-english-game" class="screen">
+      <div class="stats-bar">
+        <div class="stat stat-correct-box">
+          <span class="stat-icon">⭐</span>
+          <span class="stat-label">Corrette</span>
+          <span class="stat-value correct" id="en-stat-correct">0</span>
+        </div>
+        <div class="stat stat-wrong-box">
+          <span class="stat-icon">💫</span>
+          <span class="stat-label">Ops</span>
+          <span class="stat-value wrong" id="en-stat-wrong">0</span>
+        </div>
+        <div class="stat stat-streak-box" id="en-streak-box">
+          <span class="stat-icon">⭐</span>
+          <span class="stat-label">Serie</span>
+          <span class="stat-value streak" id="en-stat-streak">0</span>
+        </div>
+      </div>
+
+      <p class="en-direction-hint" id="en-direction-hint"></p>
+
+      <div class="question-card card" id="en-question-card">
+        <p class="question question-word" id="en-question-text">Apple</p>
+        <p class="feedback" id="en-feedback" aria-live="polite"></p>
+      </div>
+
+      <div class="answers" id="en-answers"></div>
+
+      <div class="game-actions">
+        <button type="button" class="btn btn-magic-soft" id="en-btn-next" disabled>Nuova parola</button>
+        <button type="button" class="btn btn-secondary" id="en-btn-restart">Ricomincia</button>
+        <button type="button" class="btn btn-ghost" id="en-btn-setup">Torna alla scelta</button>
+      </div>
+    </section>
+
+    <!-- Calcoli: setup -->
+    <section id="screen-math-setup" class="screen">
+      <fieldset class="card choice-fieldset">
+        <legend>➕ Modalità</legend>
+        <label class="mode-option compact">
+          <input type="radio" name="math-mode" value="add" checked>
+          <span>Solo addizioni</span>
+        </label>
+        <label class="mode-option compact">
+          <input type="radio" name="math-mode" value="sub">
+          <span>Solo sottrazioni</span>
+        </label>
+        <label class="mode-option compact">
+          <input type="radio" name="math-mode" value="mixed">
+          <span>Misto</span>
+        </label>
+      </fieldset>
+
+      <fieldset class="card choice-fieldset">
+        <legend>⭐ Livello</legend>
+        <label class="mode-option compact">
+          <input type="radio" name="math-level" value="easy" checked>
+          <span>Facile — numeri da 1 a 20</span>
+        </label>
+        <label class="mode-option compact">
+          <input type="radio" name="math-level" value="medium">
+          <span>Medio — numeri da 1 a 50</span>
+        </label>
+        <label class="mode-option compact">
+          <input type="radio" name="math-level" value="hard">
+          <span>Difficile — numeri da 1 a 100</span>
+        </label>
+      </fieldset>
+
+      <label class="card sound-toggle sound-toggle-math">
+        <input type="checkbox" id="sound-enabled-math" checked>
+        <span id="sound-label-math">🔊 Suoni attivi</span>
+      </label>
+
+      <button type="button" class="btn btn-math btn-large" id="btn-math-start">Inizia!</button>
+      <p class="best-score trophy-line trophy-line-math" id="math-best-score-setup" hidden></p>
+      <button type="button" class="btn btn-ghost btn-back-hub" id="btn-math-to-hub">🏠 Torna ai giochi</button>
+    </section>
+
+    <!-- Calcoli: gioco -->
+    <section id="screen-math-game" class="screen">
+      <div class="stats-bar">
+        <div class="stat">
+          <span class="stat-icon">⭐</span>
+          <span class="stat-label">Corrette</span>
+          <span class="stat-value correct" id="math-stat-correct">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-icon">💫</span>
+          <span class="stat-label">Ops</span>
+          <span class="stat-value wrong" id="math-stat-wrong">0</span>
+        </div>
+        <div class="stat stat-streak-box" id="math-streak-box">
+          <span class="stat-icon">⭐</span>
+          <span class="stat-label">Serie</span>
+          <span class="stat-value streak" id="math-stat-streak">0</span>
+        </div>
+      </div>
+
+      <div class="question-card card" id="math-question-card">
+        <p class="question" id="math-question-text">14 + 8 = ?</p>
+        <p class="feedback" id="math-feedback" aria-live="polite"></p>
+      </div>
+
+      <div class="answers" id="math-answers"></div>
+
+      <div class="game-actions">
+        <button type="button" class="btn btn-magic-soft" id="math-btn-next" disabled>Nuovo calcolo</button>
+        <button type="button" class="btn btn-secondary" id="math-btn-restart">Ricomincia</button>
+        <button type="button" class="btn btn-ghost" id="math-btn-setup">Torna alla scelta</button>
+      </div>
+    </section>
+
+    <!-- Orologio: setup -->
+    <section id="screen-clock-setup" class="screen">
+      <fieldset class="card choice-fieldset">
+        <legend>🕒 Livello</legend>
+        <label class="mode-option compact">
+          <input type="radio" name="clock-level" value="easy" checked>
+          <span>Facile — ore precise (es. 3:00, 7:00)</span>
+        </label>
+        <label class="mode-option compact">
+          <input type="radio" name="clock-level" value="medium">
+          <span>Medio — mezze ore (es. 4:30, 9:30)</span>
+        </label>
+        <label class="mode-option compact">
+          <input type="radio" name="clock-level" value="hard">
+          <span>Difficile — orari a caso (es. 3:18, 7:42)</span>
+        </label>
+      </fieldset>
+
+      <label class="card sound-toggle sound-toggle-clock">
+        <input type="checkbox" id="sound-enabled-clock" checked>
+        <span id="sound-label-clock">🔊 Suoni attivi</span>
+      </label>
+
+      <button type="button" class="btn btn-clock btn-large" id="btn-clock-start">Inizia!</button>
+      <p class="best-score trophy-line trophy-line-clock" id="clock-best-score-setup" hidden></p>
+      <button type="button" class="btn btn-ghost btn-back-hub" id="btn-clock-to-hub">🏠 Torna ai giochi</button>
+    </section>
+
+    <!-- Orologio: gioco -->
+    <section id="screen-clock-game" class="screen">
+      <div class="stats-bar">
+        <div class="stat">
+          <span class="stat-icon">⭐</span>
+          <span class="stat-label">Corrette</span>
+          <span class="stat-value correct" id="clock-stat-correct">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-icon">💫</span>
+          <span class="stat-label">Ops</span>
+          <span class="stat-value wrong" id="clock-stat-wrong">0</span>
+        </div>
+        <div class="stat stat-streak-box" id="clock-streak-box">
+          <span class="stat-icon">⭐</span>
+          <span class="stat-label">Serie</span>
+          <span class="stat-value streak" id="clock-stat-streak">0</span>
+        </div>
+      </div>
+
+      <div class="clock-wrapper card" id="clock-question-card">
+        <div class="analog-clock" id="analog-clock">
+          <svg id="clock-svg" class="clock-svg" viewBox="0 0 200 200" aria-hidden="true">
+            <circle class="clock-svg-bg" cx="100" cy="100" r="94"/>
+            <g id="clock-svg-ticks"></g>
+            <g id="clock-svg-numbers"></g>
+            <g id="hand-hour" class="clock-hand-group">
+              <line class="clock-hand-hour" x1="100" y1="100" x2="100" y2="62"/>
+            </g>
+            <g id="hand-minute" class="clock-hand-group">
+              <line class="clock-hand-minute" x1="100" y1="100" x2="100" y2="32"/>
+            </g>
+            <circle class="clock-svg-hub" cx="100" cy="100" r="7"/>
+          </svg>
+        </div>
+        <p class="feedback" id="clock-feedback" aria-live="polite"></p>
+      </div>
+
+      <p class="clock-prompt">Quale ora è?</p>
+      <div class="answers" id="clock-answers"></div>
+
+      <div class="game-actions">
+        <button type="button" class="btn btn-magic-soft" id="clock-btn-next" disabled>Nuovo orologio</button>
+        <button type="button" class="btn btn-secondary" id="clock-btn-restart">Ricomincia</button>
+        <button type="button" class="btn btn-ghost" id="clock-btn-setup">Torna alla scelta</button>
+      </div>
+    </section>
+
+    <!-- Confronti: setup -->
+    <section id="screen-compare-setup" class="screen">
+      <fieldset class="card choice-fieldset">
+        <legend>🔢 Livello</legend>
+        <label class="mode-option compact">
+          <input type="radio" name="compare-level" value="easy" checked>
+          <span>Facile — numeri da 1 a 20</span>
+        </label>
+        <label class="mode-option compact">
+          <input type="radio" name="compare-level" value="medium">
+          <span>Medio — numeri da 1 a 100</span>
+        </label>
+        <label class="mode-option compact">
+          <input type="radio" name="compare-level" value="hard">
+          <span>Difficile — numeri da 1 a 500</span>
+        </label>
+      </fieldset>
+
+      <label class="card sound-toggle sound-toggle-compare">
+        <input type="checkbox" id="sound-enabled-compare" checked>
+        <span id="sound-label-compare">🔊 Suoni attivi</span>
+      </label>
+
+      <button type="button" class="btn btn-compare btn-large" id="btn-compare-start">Inizia!</button>
+      <p class="best-score trophy-line trophy-line-compare" id="compare-best-score-setup" hidden></p>
+      <button type="button" class="btn btn-ghost btn-back-hub" id="btn-compare-to-hub">🏠 Torna ai giochi</button>
+    </section>
+
+    <!-- Confronti: gioco -->
+    <section id="screen-compare-game" class="screen">
+      <div class="stats-bar">
+        <div class="stat">
+          <span class="stat-icon">⭐</span>
+          <span class="stat-label">Corrette</span>
+          <span class="stat-value correct" id="compare-stat-correct">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-icon">💫</span>
+          <span class="stat-label">Ops</span>
+          <span class="stat-value wrong" id="compare-stat-wrong">0</span>
+        </div>
+        <div class="stat stat-streak-box" id="compare-streak-box">
+          <span class="stat-icon">⭐</span>
+          <span class="stat-label">Serie</span>
+          <span class="stat-value streak" id="compare-stat-streak">0</span>
+        </div>
+      </div>
+
+      <div class="question-card card compare-card" id="compare-question-card">
+        <div class="compare-display" id="compare-display">
+          <span class="compare-num" id="compare-num-a">34</span>
+          <span class="compare-slot">?</span>
+          <span class="compare-num" id="compare-num-b">43</span>
+        </div>
+        <p class="feedback" id="compare-feedback" aria-live="polite"></p>
+      </div>
+
+      <div class="compare-symbols" id="compare-symbols">
+        <button type="button" class="btn btn-symbol" data-symbol="&gt;">&gt;</button>
+        <button type="button" class="btn btn-symbol" data-symbol="&lt;">&lt;</button>
+        <button type="button" class="btn btn-symbol" data-symbol="=">=</button>
+      </div>
+
+      <div class="game-actions">
+        <button type="button" class="btn btn-magic-soft" id="compare-btn-next" disabled>Nuovo confronto</button>
+        <button type="button" class="btn btn-secondary" id="compare-btn-restart">Ricomincia</button>
+        <button type="button" class="btn btn-ghost" id="compare-btn-setup">Torna alla scelta</button>
+      </div>
+    </section>
+
+    <!-- Sequenze: setup -->
+    <section id="screen-sequence-setup" class="screen">
+      <fieldset class="card choice-fieldset">
+        <legend>🧩 Livello</legend>
+        <label class="mode-option compact">
+          <input type="radio" name="sequence-level" value="easy" checked>
+          <span>Facile — sequenze semplici (+1, +2, +5, +10)</span>
+        </label>
+        <label class="mode-option compact">
+          <input type="radio" name="sequence-level" value="medium">
+          <span>Medio — crescenti e decrescenti (entro 200)</span>
+        </label>
+        <label class="mode-option compact">
+          <input type="radio" name="sequence-level" value="hard">
+          <span>Difficile — logiche un po&apos; più sfiziose</span>
+        </label>
+      </fieldset>
+
+      <label class="card sound-toggle sound-toggle-sequence">
+        <input type="checkbox" id="sound-enabled-sequence" checked>
+        <span id="sound-label-sequence">🔊 Suoni attivi</span>
+      </label>
+
+      <button type="button" class="btn btn-sequence btn-large" id="btn-sequence-start">Inizia!</button>
+      <p class="best-score trophy-line trophy-line-sequence" id="sequence-best-score-setup" hidden></p>
+      <button type="button" class="btn btn-ghost btn-back-hub" id="btn-sequence-to-hub">🏠 Torna ai giochi</button>
+    </section>
+
+    <!-- Sequenze: gioco -->
+    <section id="screen-sequence-game" class="screen">
+      <div class="stats-bar">
+        <div class="stat">
+          <span class="stat-icon">⭐</span>
+          <span class="stat-label">Corrette</span>
+          <span class="stat-value correct" id="sequence-stat-correct">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-icon">💫</span>
+          <span class="stat-label">Ops</span>
+          <span class="stat-value wrong" id="sequence-stat-wrong">0</span>
+        </div>
+        <div class="stat stat-streak-box" id="sequence-streak-box">
+          <span class="stat-icon">⭐</span>
+          <span class="stat-label">Serie</span>
+          <span class="stat-value streak" id="sequence-stat-streak">0</span>
+        </div>
+      </div>
+
+      <div class="question-card card" id="sequence-question-card">
+        <p class="sequence-display" id="sequence-display">2, 4, 6, 8, ?</p>
+        <p class="feedback" id="sequence-feedback" aria-live="polite"></p>
+      </div>
+
+      <div class="answers" id="sequence-answers"></div>
+
+      <div class="game-actions">
+        <button type="button" class="btn btn-magic-soft" id="sequence-btn-next" disabled>Nuova sequenza</button>
+        <button type="button" class="btn btn-secondary" id="sequence-btn-restart">Ricomincia</button>
+        <button type="button" class="btn btn-ghost" id="sequence-btn-setup">Torna alla scelta</button>
+      </div>
+    </section>
+
+    <!-- Memory: setup -->
+    <section id="screen-memory-setup" class="screen">
+      <fieldset class="card choice-fieldset">
+        <legend>🧠 Modalità</legend>
+        <label class="mode-option compact">
+          <input type="radio" name="memory-mode" value="english" checked>
+          <span>Inglese ↔ Italiano</span>
+        </label>
+        <label class="mode-option compact">
+          <input type="radio" name="memory-mode" value="times">
+          <span>Tabellina ↔ Risultato</span>
+        </label>
+        <label class="mode-option compact">
+          <input type="radio" name="memory-mode" value="numbers">
+          <span>Numero ↔ Parola</span>
+        </label>
+        <label class="mode-option compact">
+          <input type="radio" name="memory-mode" value="mixed">
+          <span>Modalità mista</span>
+        </label>
+      </fieldset>
+
+      <fieldset class="card choice-fieldset">
+        <legend>⭐ Livello</legend>
+        <label class="mode-option compact">
+          <input type="radio" name="memory-level" value="easy" checked>
+          <span>Facile — 6 coppie (12 carte)</span>
+        </label>
+        <label class="mode-option compact">
+          <input type="radio" name="memory-level" value="medium">
+          <span>Medio — 8 coppie (16 carte)</span>
+        </label>
+        <label class="mode-option compact">
+          <input type="radio" name="memory-level" value="hard">
+          <span>Difficile — 10 coppie (20 carte)</span>
+        </label>
+      </fieldset>
+
+      <label class="card sound-toggle sound-toggle-memory">
+        <input type="checkbox" id="sound-enabled-memory" checked>
+        <span id="sound-label-memory">🔊 Suoni attivi</span>
+      </label>
+
+      <button type="button" class="btn btn-memory btn-large" id="btn-memory-start">Inizia!</button>
+      <p class="best-score trophy-line trophy-line-memory" id="memory-best-score-setup" hidden></p>
+      <button type="button" class="btn btn-ghost btn-back-hub" id="btn-memory-to-hub">🏠 Torna ai giochi</button>
+    </section>
+
+    <!-- Memory: gioco -->
+    <section id="screen-memory-game" class="screen">
+      <div class="stats-bar memory-stats">
+        <div class="stat">
+          <span class="stat-icon">🎯</span>
+          <span class="stat-label">Coppie</span>
+          <span class="stat-value" id="memory-stat-pairs">0/6</span>
+        </div>
+        <div class="stat">
+          <span class="stat-icon">👆</span>
+          <span class="stat-label">Mosse</span>
+          <span class="stat-value" id="memory-stat-moves">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-icon">💫</span>
+          <span class="stat-label">Errori</span>
+          <span class="stat-value wrong" id="memory-stat-errors">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-icon">⏱️</span>
+          <span class="stat-label">Tempo</span>
+          <span class="stat-value" id="memory-stat-time">0:00</span>
+        </div>
+      </div>
+
+      <p class="feedback memory-feedback" id="memory-feedback" aria-live="polite"></p>
+
+      <div class="memory-board" id="memory-board"></div>
+
+      <div class="memory-complete card" id="memory-complete" hidden>
+        <h2 class="memory-complete-title">Complimenti! Hai completato il memory!</h2>
+        <p><strong>Mosse:</strong> <span id="memory-sum-moves">0</span></p>
+        <p><strong>Errori:</strong> <span id="memory-sum-errors">0</span></p>
+        <p><strong>Tempo:</strong> <span id="memory-sum-time">0:00</span></p>
+        <p class="memory-best-line" id="memory-sum-best" hidden></p>
+      </div>
+
+      <div class="game-actions">
+        <button type="button" class="btn btn-secondary" id="memory-btn-restart">Ricomincia</button>
+        <button type="button" class="btn btn-ghost" id="memory-btn-setup">Cambia modalità</button>
+        <button type="button" class="btn btn-ghost" id="memory-btn-hub">Torna ai giochi</button>
+      </div>
+    </section>
+
+    <!-- Problemi: setup -->
+    <section id="screen-wordproblems-setup" class="screen">
+      <fieldset class="card choice-fieldset">
+        <legend>📖 Livello</legend>
+        <label class="mode-option compact">
+          <input type="radio" name="wordproblems-level" value="easy" checked>
+          <span>Facile — addizioni e sottrazioni (fino a 20)</span>
+        </label>
+        <label class="mode-option compact">
+          <input type="radio" name="wordproblems-level" value="medium">
+          <span>Medio — due passaggi (fino a 50)</span>
+        </label>
+        <label class="mode-option compact">
+          <input type="radio" name="wordproblems-level" value="hard">
+          <span>Difficile — problemi più lunghi (fino a 100)</span>
+        </label>
+      </fieldset>
+
+      <label class="card sound-toggle sound-toggle-wordproblems">
+        <input type="checkbox" id="sound-enabled-wordproblems" checked>
+        <span id="sound-label-wordproblems">🔊 Suoni attivi</span>
+      </label>
+
+      <button type="button" class="btn btn-wordproblems btn-large" id="btn-wordproblems-start">Inizia!</button>
+      <p class="best-score trophy-line trophy-line-wordproblems" id="wordproblems-best-score-setup" hidden></p>
+      <button type="button" class="btn btn-ghost btn-back-hub" id="btn-wordproblems-to-hub">🏠 Torna ai giochi</button>
+    </section>
+
+    <!-- Problemi: gioco -->
+    <section id="screen-wordproblems-game" class="screen">
+      <div class="stats-bar">
+        <div class="stat">
+          <span class="stat-label">Corrette</span>
+          <span class="stat-value correct" id="wordproblems-stat-correct">0</span>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Sbagliate</span>
+          <span class="stat-value wrong" id="wordproblems-stat-wrong">0</span>
+        </div>
+        <div class="stat stat-streak-box" id="wordproblems-streak-box">
+          <span class="stat-label">Serie</span>
+          <span class="stat-value streak" id="wordproblems-stat-streak">0</span>
+        </div>
+      </div>
+
+      <div class="question-card card wordproblem-card" id="wordproblems-question-card">
+        <p class="wordproblem-text" id="wordproblems-text"></p>
+        <p class="wordproblem-prompt">Qual è la risposta?</p>
+        <p class="feedback" id="wordproblems-feedback" aria-live="polite"></p>
+      </div>
+
+      <div class="answers wordproblem-answers" id="wordproblems-answers"></div>
+
+      <div class="game-actions">
+        <button type="button" class="btn btn-magic-soft" id="wordproblems-btn-next" disabled>Nuovo problema</button>
+        <button type="button" class="btn btn-secondary" id="wordproblems-btn-restart">Ricomincia</button>
+        <button type="button" class="btn btn-ghost" id="wordproblems-btn-hub">Torna alla scelta gioco</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
